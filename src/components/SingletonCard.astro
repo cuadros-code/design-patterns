@@ -1,0 +1,62 @@
+---
+import { Prism } from '@astrojs/prism';
+---
+<div class="code">
+  <div class="actions">
+    <span class="action red"></span>
+    <span class="action yellow"></span>
+    <span class="action green"></span>
+  </div>
+
+	<Prism lang="js" code={`
+	export class Singleton {
+				
+			static instanceClass: Singleton;
+			
+			private constructor(){}
+			
+			public static get instance(): Singleton {
+				if ( Singleton.instanceClass == null ) {
+					Singleton.instanceClass = new Singleton();  
+        		}
+          		return Singleton.instanceClass;
+			}
+					
+	}
+	`} />
+</div>
+
+
+<style>
+	.code {
+		display: flex;
+    flex-direction: column;
+		padding: 1.5rem 1.2rem;
+    border-radius: 15px;
+		background-color: #3d3d3d;
+	}
+
+  .actions {
+    display: flex;
+  }
+
+  .action {
+    width: 13px;
+    height: 13px;
+    border-radius: 50px;
+    margin-right: 6px;
+  }
+
+  .red {
+    background-color: #FF605C;
+  }
+
+  .yellow {
+    background-color: #FFBD44;
+  }
+
+  .green {
+    background-color: #00CA4E;
+  }
+
+</style>
