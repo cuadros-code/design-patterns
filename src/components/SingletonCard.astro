@@ -9,22 +9,50 @@ import { Prism } from '@astrojs/prism';
   </div>
 
 	<Prism lang="js" code={`
-	export class Singleton {
-				
-			static instanceClass: Singleton;
+export class Singleton {
 			
-			private constructor(){}
-			
-			public static get instance(): Singleton {
-				if ( Singleton.instanceClass == null ) {
-					Singleton.instanceClass = new Singleton();  
-        		}
-          		return Singleton.instanceClass;
-			}
-					
+	private static instanceClass: Singleton;
+	
+	private constructor(){}
+	
+	public static get instance(): Singleton {
+		if ( Singleton.instanceClass == null ) {
+			Singleton.instanceClass = new Singleton();  
+        }
+       	return Singleton.instanceClass;
 	}
+				
+}
 	`} />
+
+  <button class="compare">Compare</button>
 </div>
+
+<script>
+  import { Singleton } from "../design-patterns/creational/Singleton";
+
+  const button = document.querySelector('button.compare') as HTMLElement;
+  const redControl = document.querySelector('span.red') as HTMLElement;
+
+
+  function compareInstances() {
+    const instance1 = Singleton.instance;
+    const instance2 = Singleton.instance;
+
+    let isSameInstace = instance1 === instance2
+
+    button.textContent  = `Same instance: ${ isSameInstace ? 'TRUE' : 'FALSE'} `;
+  }
+
+  redControl?.addEventListener('click', () => {
+    button.textContent = 'Compare'
+  });
+
+  button?.addEventListener('click', () => {
+    compareInstances();
+  });
+
+</script>
 
 
 <style>
@@ -34,6 +62,7 @@ import { Prism } from '@astrojs/prism';
 		padding: 1.5rem 1.2rem;
     border-radius: 15px;
 		background-color: #3d3d3d;
+    justify-content: center;
 	}
 
   .actions {
@@ -45,6 +74,7 @@ import { Prism } from '@astrojs/prism';
     height: 13px;
     border-radius: 50px;
     margin-right: 6px;
+    cursor: pointer;
   }
 
   .red {
@@ -58,5 +88,14 @@ import { Prism } from '@astrojs/prism';
   .green {
     background-color: #00CA4E;
   }
+
+  .compare {
+    align-self: center;
+    padding: 10px 15px;
+    font-size: 1rem;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
 
 </style>
