@@ -1,11 +1,12 @@
 ---
 import { Prism } from '@astrojs/prism';
 ---
-<div class="code">
+
+<div class="code" transition:name="singleton" transition:persist>
   <div class="actions">
-    <span class="action red"></span>
-    <span class="action yellow"></span>
-    <span class="action green"></span>
+    <a class="action red"></a>
+    <a class="action yellow"></a>
+    <a  href="/singleton" class="action green"></a>
   </div>
 
 	<Prism lang="js" code={`
@@ -24,33 +25,49 @@ export class Singleton {
 				
 }
 	`} />
-
   <button class="compare">Compare</button>
 </div>
 
-<script>
-  import { Singleton } from "../design-patterns/creational/Singleton";
+<script >
+  
+  export class Singleton {
+    private static instanceClass: Singleton;
 
-  const button = document.querySelector('button.compare') as HTMLElement;
-  const redControl = document.querySelector('span.red') as HTMLElement;
+    private constructor() {}
 
+    public static get instance(): Singleton {
 
-  function compareInstances() {
-    const instance1 = Singleton.instance;
-    const instance2 = Singleton.instance;
+      if( this.instanceClass == null ) {
+        this.instanceClass = new Singleton();
+      }
 
-    let isSameInstace = instance1 === instance2
-
-    button.textContent  = `Same instance: ${ isSameInstace ? 'TRUE' : 'FALSE'} `;
+      return this.instanceClass;
+    }
   }
 
-  redControl?.addEventListener('click', () => {
-    button.textContent = 'Compare'
+  document.addEventListener('astro:page-load', () => {
+    const button = document.querySelector('button.compare');
+    const redControl = document.querySelector('span.red');
+
+
+    function compareInstances() {
+      const instance1 = Singleton.instance;
+      const instance2 = Singleton.instance;
+
+      let isSameInstace = instance1 === instance2
+
+      button!.textContent  = `Same instance: ${ isSameInstace ? 'TRUE' : 'FALSE'} `;
+    }
+
+    redControl?.addEventListener('click', () => {
+      button!.textContent = 'Compare'
+    });
+
+    button?.addEventListener('click', () => {
+      compareInstances();
+    });
   });
 
-  button?.addEventListener('click', () => {
-    compareInstances();
-  });
 
 </script>
 
@@ -70,8 +87,8 @@ export class Singleton {
   }
 
   .action {
-    width: 13px;
-    height: 13px;
+    width: 15px;
+    height: 15px;
     border-radius: 50px;
     margin-right: 6px;
     cursor: pointer;
