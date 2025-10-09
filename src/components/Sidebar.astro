@@ -1,10 +1,65 @@
 <aside>
-  <h3>Design Patterns</h3>
-  
+  <div class="title">
+    <h3>Design Patterns</h3>
+
+    <div class="menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
 </aside>
+
+<script>
+
+  const menu = document.querySelector('div.menu');
+  const aside = document.querySelector('aside')
+
+  menu?.addEventListener('click', () => {
+    if ( aside?.classList.contains('close') ) {
+      aside.classList.remove('close')
+      return;
+    }
+    aside?.classList.add('close')
+  })
+
+</script>
 
 <style>
   aside {
-    padding: 1rem;
+    background-color: #2f2f2f;
   }
+
+  h3 {
+    font-size: 1.5rem;
+    margin-right: 40px;
+  }
+
+  .title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #212121;
+    padding: 1.6rem 2.0rem;
+  }
+
+  .menu {
+    cursor: pointer;
+  }
+
+  .close {
+    transform: translateX(-230px);
+  }
+
+  .menu > span {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    background-color: #FFF;
+    height: 4px;
+    width: 30px;
+    border-radius: 50px;
+    margin: 0.4rem 0px;
+  }
+  
 </style>
